@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafePlant | Plant Health Screening</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">Safe<span>Plant</span></a><span class="tag">AI plant health screening</span></header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">PLANT HEALTH, MADE CLEARER</p>
+      <h1>A smarter first look<br>at your plant's health.</h1>
+      <p class="intro">Upload a clear leaf photo to receive an experimental AI classification and confidence estimates.</p>
+      <div class="status {{ 'online' if ready else 'offline' }}"><i></i>{{ 'AI model ready' if ready else 'Model setup required' }}</div>
+    </section>
+    <section class="panel">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}<div class="notice">{% for message in messages %}{{ message }}{% endfor %}</div>{% endif %}
+      {% endwith %}
+      <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+        <label class="upload" for="leaf_image">
+          <span class="upload-icon">＋</span>
+          <strong>Choose a leaf image</strong>
+          <small id="file-name">JPG, PNG or WEBP · Maximum 8 MB</small>
+          <input id="leaf_image" type="file" name="leaf_image" accept=".jpg,.jpeg,.png,.webp" required>
+        </label>
+        <button type="submit" {% if not ready %}disabled{% endif %}>Analyse leaf <span>→</span></button>
+      </form>
+      {% if not ready %}<p class="hint">To enable analysis, follow the model-training instructions in README.md.</p>{% endif %}
+    </section>
+    {% if result %}
+    <section class="result">
+      <div class="result-head"><div><p class="eyebrow">ANALYSIS RESULT</p><h2>{{ 'Low-confidence result' if uncertain else 'Top prediction' }}</h2></div></div>
+      <div class="result-grid">
+        <img src="{{ image_url }}" alt="Uploaded leaf">
+        <div class="predictions">
+          {% for item in result %}
+          <div class="prediction">
+            <div><strong>{{ item.name }}</strong><b>{{ "%.1f"|format(item.confidence) }}%</b></div>
+            <div class="track"><span style="width: {{ item.confidence }}%"></span></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="disclaimer">AI output is experimental. Similar-looking symptoms can have different causes. Confirm important decisions with a qualified agricultural expert.</p>
+    </section>
+    {% endif %}
+    <footer>SafePlant · Experimental decision-support prototype · Not a medical or agricultural diagnosis</footer>
+  </main>
+  <script>
+    const picker = document.getElementById('leaf_image');
+    picker?.addEventListener('change', () => {
+      document.getElementById('file-name').textContent =
+        picker.files.length ? picker.files[0].name : 'JPG, PNG or WEBP · Maximum 8 MB';
+    });
+  </script>
+</body>
+</html>
