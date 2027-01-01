@@ -1,107 +1,151 @@
-# SafePlant — clean rebuild
+# 🌱 SafePlant AI — Plant Disease Detection
 
-A Flask web application for experimental plant-leaf image classification. It uses a MobileNetV2 model trained on PlantVillage. It is an educational screening aid, **not a substitute for an agronomist or laboratory diagnosis**.
+**An AI-powered plant leaf screening application built with Flask and TensorFlow.**
 
-## Important before starting
+SafePlant AI uses a deep-learning image classification model based on MobileNetV2 to identify potential plant diseases from leaf photographs and display prediction results with confidence scores.
 
-- The ZIP contains the complete application source and training pipeline.
-- It does **not** contain trained model weights or the dataset.
-- The first training run downloads PlantVillage (about 828 MB) and pretrained ImageNet weights.
-- Training 38 classes on a CPU can take hours. Google Colab with a GPU is recommended.
-- PlantVillage images are largely controlled-background images; performance on real field photos may be lower.
+🔗 **Live Application:** https://safeplant.onrender.com/
 
-## Windows setup (PowerShell)
+---
 
-### 1. Install Python
+## ✨ Features
 
-Install **Python 3.11 (64-bit)** from https://www.python.org/downloads/release/python-31111/
-During installation, tick **Add Python to PATH**.
+- AI-powered plant leaf image classification.
+- Supports 39 output classes.
+- Displays the top three prediction results.
+- Confidence scores for predictions.
+- Image upload support: JPG, JPEG, PNG and WEBP.
+- Lightweight Flask web interface.
+- TensorFlow-based deep learning inference.
+- Confidence-based uncertainty indication.
 
-Open a NEW PowerShell window and check:
+## 🧠 Model Information
 
-```powershell
-py -3.11 --version
-```
+| Attribute | Details |
+|---|---|
+| Architecture | MobileNetV2 |
+| Framework | TensorFlow / Keras |
+| Dataset | PlantVillage |
+| Input image size | 160 × 160 |
+| Output classes | 39 |
+| Validation accuracy | Approximately 95.54% |
+| Model format | `.keras` |
 
-### 2. Extract this ZIP
+**Important:** The reported accuracy is from internal validation on PlantVillage data. It does not represent guaranteed accuracy on real-world field photographs. Backgrounds, lighting, image quality and unfamiliar plant conditions can affect predictions.
 
-Extract `SafePlant_Rebuild.zip` to:
+## 🛠️ Technology Stack
 
-`D:\SafePlant`
+- **Programming:** Python
+- **Machine Learning:** TensorFlow, Keras, NumPy
+- **Backend:** Flask
+- **Image Processing:** Pillow
+- **Frontend:** HTML, CSS
+- **Deployment:** Render
+- **Version Control:** Git and GitHub
 
-Then run:
-
-```powershell
-cd D:\SafePlant
-```
-
-### 3. Create the environment and install packages
-
-```powershell
-py -3.11 -m venv venv
-.\venv\Scripts\python.exe -m pip install --upgrade pip
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Do not activate the environment; use `.\venv\Scripts\python.exe` in every command.
-
-### 4. Train the model
-
-```powershell
-.\venv\Scripts\python.exe train_model.py
-```
-
-This downloads PlantVillage and trains the classifier. Keep the computer connected to the internet and power. If training fails or the computer runs out of memory, stop and use the Google Colab route below.
-
-### 5. Start SafePlant
-
-```powershell
-.\venv\Scripts\python.exe app.py
-```
-
-Open http://127.0.0.1:5000 in your browser. Upload a clear JPG, PNG, or WEBP leaf image.
-
-## Recommended alternative: train in Google Colab
-
-If your Windows computer does not have enough memory or training is too slow:
-1. Open https://colab.research.google.com/
-2. Create a new notebook and set Runtime → Change runtime type → T4 GPU (if available).
-3. Upload this project's `train_model.py` and follow the project setup, or ask for the Colab notebook version before proceeding.
-4. Download the generated `safeplant_model.keras` and `class_names.json`.
-5. Put both files in this project's `models` folder.
-
-## Dataset
-
-This project uses the PlantVillage dataset via TensorFlow Datasets. It contains 54,303 images in 38 categories. Dataset documentation and citation:
-https://www.tensorflow.org/datasets/catalog/plant_village
-
-Original dataset paper: https://arxiv.org/abs/1511.08060
-
-## Deploying
-
-Do not deploy until local training and image prediction work. A trained `.keras` model must be available to the Render service. The model file is intentionally excluded from Git by `.gitignore`; for deployment, we will choose a reliable model-storage method and configure it deliberately. Do not commit credentials or private data.
-
-## Troubleshooting
-
-- `py -3.11` not found: reinstall Python 3.11 x64 and enable PATH, or open a new terminal.
-- PowerShell activation blocked: no activation is required; use the explicit venv Python path shown above.
-- `ModuleNotFoundError`: rerun the pip install command using `.\venv\Scripts\python.exe`.
-- Model missing message in the web app: training has not completed or the two model files are not in `models/`.
-- Low confidence: the app shows the top three classes, but predictions can be wrong. Take a clear, well-lit photo with one leaf in focus.
-
-## Project layout
+## 📂 Project Structure
 
 ```text
 SafePlant/
-  app.py
-  train_model.py
-  requirements.txt
-  .python-version
-  models/
-  templates/
-    index.html
-  static/
-    style.css
-  uploads/
-  README.md
+│
+├── app.py
+├── train_model.py
+├── requirements.txt
+├── .python-version
+├── README.md
+│
+├── models/
+│   ├── safeplant_model.keras
+│   └── class_names.json
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   └── style.css
+│
+└── uploads/
 ```
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/avani-29-kits/SafePlant.git
+cd SafePlant
+```
+
+### 2. Create a virtual environment
+
+```bash
+py -3.12 -m venv venv
+```
+
+### 3. Install dependencies
+
+```bash
+venv\Scripts\python.exe -m pip install --upgrade pip
+venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 4. Start the application
+
+```bash
+venv\Scripts\python.exe app.py
+```
+
+### 5. Open in your browser
+
+http://127.0.0.1:5000/
+
+Upload a clear plant leaf image to receive the model's predictions.
+
+**Note:** The trained model files are included in the repository. You do not need to retrain the model just to run the application.
+
+## 📊 Dataset
+
+SafePlant AI was trained using the PlantVillage dataset, a publicly available collection of plant leaf images.
+
+Dataset source:  
+https://www.tensorflow.org/datasets/catalog/plant_village
+
+Original research paper:  
+https://arxiv.org/abs/1511.08060
+
+## 🌐 Deployment
+
+The application is deployed using Render.
+
+**Live URL:** https://safeplant.onrender.com/
+
+The deployed application loads its trained model and performs image inference through the Flask backend.
+
+## ⚠️ Limitations
+
+- Predictions are based on the classes represented in the training dataset.
+- Real-world field conditions may reduce prediction reliability.
+- Similar-looking diseases can be difficult to distinguish.
+- Results should be treated as preliminary screening, not professional agricultural diagnosis.
+
+**SafePlant AI is an educational screening tool, not a substitute for an agronomist or laboratory diagnosis.**
+
+## 🔮 Future Improvements
+
+- Expand training with real-world field images.
+- Improve model generalization across lighting and backgrounds.
+- Add plant-specific disease information and treatment guidance.
+- Introduce prediction history and analytics.
+- Explore mobile-friendly deployment.
+
+## 👩‍💻 Developer
+
+**Avani Mitra**
+
+Computer Science Engineering | AI & Machine Learning
+
+GitHub: https://github.com/avani-29-kits
+
+---
+
+*Built to explore the practical application of deep learning in agriculture.* 🌱
