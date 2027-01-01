@@ -138,6 +138,14 @@ The deployed application loads its trained model and performs image inference th
 - Introduce prediction history and analytics.
 - Explore mobile-friendly deployment.
 
+## 🖥️ Application Screenshots
+
+### SafePlant Homepage
+![SafePlant Homepage](screenshots/homepage.png)
+
+### Plant Disease Prediction
+![SafePlant Prediction](screenshots/prediction-result.png)
+
 ## 👩‍💻 Developer
 
 **Avani Mitra**
